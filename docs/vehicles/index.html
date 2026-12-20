@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA 6 Vehicles - Speed, Handling &amp; Prices</title>
+<meta name="description" content="Curated GTA 6 vehicle list (44 cars, bikes and SUVs) with in-game speed, acceleration, handling and registration prices.">
+<link rel="canonical" href="https://kachin-gg.tech/vehicles/">
+<meta property="og:title" content="GTA 6 Vehicles - Speed, Handling &amp; Prices">
+<meta property="og:description" content="Curated GTA 6 vehicle list (44 cars, bikes and SUVs) with in-game speed, acceleration, handling and registration prices.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kachin-gg.tech/vehicles/">
+<meta name="theme-color" content="#0d1117">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d1117'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23f5a524' font-family='Arial' font-weight='bold'%3EK%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #0d1117;
+  --panel: #161b22;
+  --border: #2b3440;
+  --text: #e6edf3;
+  --muted: #9aa7b4;
+  --accent: #f5a524;
+  --accent-2: #58a6ff;
+  --ok: #3fb950;
+  --warn: #d29922;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  padding-bottom: 64px;
+}
+a { color: var(--accent-2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.site-header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+  max-width: 1100px; margin: 0 auto; padding: 18px 20px;
+}
+.brand { font-weight: 800; font-size: 20px; color: var(--text); letter-spacing: .3px; }
+.brand span { color: var(--accent); }
+.site-header nav { display: flex; gap: 18px; }
+.site-header nav a { color: var(--muted); font-weight: 600; }
+.site-header nav a:hover { color: var(--text); text-decoration: none; }
+main { max-width: 1100px; margin: 0 auto; padding: 8px 20px 40px; }
+h1 { font-size: clamp(26px, 5vw, 38px); line-height: 1.15; margin: 18px 0 8px; }
+h2 { font-size: 20px; margin: 0 0 6px; }
+.lede { color: var(--muted); max-width: 760px; margin: 0 0 22px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 10px; }
+input[type="search"], select {
+  background: var(--panel); color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px 12px; font-size: 15px; min-width: 0;
+}
+input[type="search"] { flex: 1 1 260px; }
+select { flex: 0 1 auto; }
+input:focus, select:focus { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+.hint { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background: var(--panel); color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .5px; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #121820; }
+.cheat-name { font-weight: 700; }
+.arrows { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 17px; letter-spacing: 2px; white-space: nowrap; color: var(--accent); }
+.muted { color: var(--muted); }
+.note { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; }
+.badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+.badge.ok { color: var(--ok); border-color: var(--ok); }
+.badge.warn { color: var(--warn); border-color: var(--warn); }
+.badge.muted { color: var(--muted); border-color: var(--border); }
+.meter { display: inline-block; width: 54px; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; vertical-align: middle; margin-right: 6px; }
+.meter i { display: block; height: 100%; background: var(--accent); }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 26px 0; }
+.card { display: block; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; color: var(--text); }
+.card:hover { border-color: var(--accent); text-decoration: none; }
+.card p { color: var(--muted); margin: 0; }
+.search-big { display: flex; gap: 10px; margin: 0 0 8px; }
+.search-big input { font-size: 17px; padding: 14px 16px; }
+#results { margin: 0 0 10px; }
+#results a { display: block; padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; background: var(--panel); color: var(--text); }
+#results a:hover { border-color: var(--accent); text-decoration: none; }
+#results .kind { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .5px; margin-left: 8px; }
+.info { margin: 26px 0 0; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+.info h2 { font-size: 17px; }
+.info p, .info li { color: var(--muted); font-size: 15px; }
+.info code { color: var(--text); }
+.site-footer { max-width: 1100px; margin: 0 auto; padding: 20px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); }
+.ad { display: flex; justify-content: center; align-items: center; margin: 0 auto; }
+.ad-728 { display: none; }
+.ad-320 { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--bg); min-height: 0; }
+@media (min-width: 768px) {
+  .ad-728 { display: flex; padding: 10px 0 4px; }
+  .ad-320 { display: none; }
+  body { padding-bottom: 0; }
+}
+@media (max-width: 560px) {
+  th, td { padding: 10px 10px; }
+  .arrows { font-size: 15px; letter-spacing: 1px; }
+}
+.hidden { display: none !important; }
+</style>
+<script data-cfasync="false" src="https://abscloud.org/1/4161f6b91fedad86ff99ad5445e7fa6d"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/">Leonida <span>QuickRef</span></a>
+  <nav>
+    <a href="/cheats/">Cheat Codes</a>
+    <a href="/vehicles/">Vehicles</a>
+  </nav>
+</header>
+<div class="ad ad-728"><script>
+  atOptions = {
+    'key' : '357105d7ec37ce9ac18bd063e77fe877',
+    'format' : 'iframe',
+    'height' : 90,
+    'width' : 728,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/357105d7ec37ce9ac18bd063e77fe877"></script></div>
+<main>
+<h1>GTA 6 Vehicles</h1>
+<p class="lede">A curated GTA 6 vehicle list: the fastest supers, best-value muscle cars, quick bikes and capable SUVs, with the game's own stat bars (out of 10) and registration prices where known. Filter by class or search by name.</p>
+
+<div class="controls">
+  <input id="q" type="search" placeholder="Search vehicles or makers, e.g. Comet, Pegassi&hellip;" autocomplete="off" aria-label="Search vehicles">
+  <select id="cat" aria-label="Filter by class">
+    <option value="">All classes</option>
+    <option value="Coupes">Coupes (4)</option>
+    <option value="Motorcycles">Motorcycles (4)</option>
+    <option value="Muscle">Muscle (5)</option>
+    <option value="Off-Road">Off-Road (2)</option>
+    <option value="Pickups">Pickups (2)</option>
+    <option value="SUVs">SUVs (5)</option>
+    <option value="Sedans">Sedans (1)</option>
+    <option value="Sports">Sports (8)</option>
+    <option value="Super">Super (13)</option>
+  </select>
+</div>
+<p class="hint" id="count">Showing 44 vehicles.</p>
+
+<div class="table-wrap">
+<table class="vehicle-table">
+  <thead>
+    <tr><th>Vehicle</th><th>Class</th><th>Speed</th><th>Accel.</th><th>Handling</th><th>Price</th><th>Note</th></tr>
+  </thead>
+  <tbody>
+    <tr data-cat="Super" data-search="andrew node's thrax truffade super">
+      <td><span class="cheat-name">Andrew Node's Thrax</span><span class="note">Truffade</span></td>
+      <td>Super</td>
+      <td><span class="meter"><i style="width:92%"></i></span>9.2</td>
+      <td><span class="meter"><i style="width:89%"></i></span>8.9</td>
+      <td><span class="meter"><i style="width:75%"></i></span>7.5</td>
+      <td>$70,000</td>
+      <td class="muted">Speed 9.2 - one of the fastest cars in the game.</td>
+    </tr>
+    <tr data-cat="Super" data-search="seaspray emerus progen super">
+      <td><span class="cheat-name">Seaspray Emerus</span><span class="note">Progen</span></td>
+      <td>Super</td>
+      <td><span class="meter"><i style="width:89%"></i></span>8.9</td>
+      <td><span class="meter"><i style="width:86%"></i></span>8.6</td>
+      <td><span class="meter"><i style="width:84%"></i></span>8.4</td>
+      <td>$59,900</td>
+      <td class="muted">Top-tier speed with race-grade handling.</td>
+    </tr>
+    <tr data-cat="Super" data-search="black widow emerus progen super">
+      <td><span class="cheat-name">Black Widow Emerus</span><span class="note">Progen</span></td>
+      <td>Super</td>
+      <td><span class="meter"><i style="width:89%"></i></span>8.9</td>
+      <td><span class="meter"><i style="width:86%"></i></span>8.6</td>
+      <td><span class="meter"><i style="width:84%"></i></span>8.4</td>
+      <td><span class="muted">&mdash;</span></td>
+      <td class="muted">Standout variant of the Emerus.</td>
+    </tr>
+    <tr data-cat="Super" data-search="status rsx grotti super">
+      <td><span class="cheat-name">Status RSX</span><span class="note">Grotti</span></td>
+      <td>Super</td>
+      <td><span class="meter"><i style="width:87%"></i></span>8.7</td>
+      <td><span class="meter"><i style="width:87%"></i></span>8.7</td>
+      <td><span class="meter"><i style="width:70%"></i></span>7.0</td>
+      <td><span class="muted">&mdash;</span></td>
+      <td class="muted">Balanced Italian supercar.</td>
+    </tr>
+    <tr data-cat="Super" data-search="truffade thrax truffade super">
+      <td><span class="cheat-name">Truffade Thrax</span><span class="note">Truffade</span></td>
+      <td>Super</td>
+      <td><span class="meter"><i style="width:87%"></i></span>8.7</td>
+      <td><span class="meter"><i style="width:86%"></i></span>8.6</td>
+      <td><span class="meter"><i style="width:75%"></i></span>7.5</td>
+      <td>$100,000</td>
+      <td class="muted">The most expensive registration in this list.</td>
+    </tr>
+    <tr data-cat="Super" data-search="royal ruby emerus progen super">
+      <td><span class="cheat-name">Royal Ruby Emerus</span><span class="note">Progen</span></td>
+      <td>Super</td>
+      <td><span class="meter"><i style="width:86%"></i></span>8.6</td>
+      <td><span class="meter"><i style="width:84%"></i></span>8.4</td>
+      <td><span class="meter"><i style="width:84%"></i></span>8.4</td>
+      <td>$29,900</td>
+      <td class="muted">Good value Emerus variant.</td>
+    </tr>
+    <tr data-cat="Super" data-search="dante's vitello pegassi super">
+      <td><span class="cheat-name">Dante's Vitello</span><span class="note">Pegassi</span></td>
+      <td>Super</td>
+      <td><span class="meter"><i style="width:86%"></i></span>8.6</td>
+      <td><span class="meter"><i style="width:89%"></i></span>8.9</td>
+      <td><span class="meter"><i style="width:86%"></i></span>8.6</td>
+      <td><span class="muted">&mdash;</span></td>
+      <td class="muted">Named one-off parked at a fixed spot.</td>
+    </tr>
+    <tr data-cat="Super" data-search="dolce vita rsx grotti super">
+      <td><span class="cheat-name">Dolce Vita RSX</span><span class="note">Grotti</span></td>
+      <td>Super</td>
+      <td><span class="meter"><i style="width:86%"></i></span>8.6</td>
+      <td><span class="meter"><i style="width:87%"></i></span>8.7</td>
+      <td><span class="meter"><i style="width:70%"></i></span>7.0</td>
+      <td>$40,650</td>
+      <td class="muted">Fast and reasonably priced.</td>
+    </tr>
+    <tr data-cat="Super" data-search="purple drank emerus progen super">
+      <td><span class="cheat-name">Purple Drank Emerus</span><span class="note">Progen</span></td>
+      <td>Super</td>
+      <td><span class="meter"><i style="width:85%"></i></span>8.5</td>
+      <td><span class="meter"><i style="width:84%"></i></span>8.4</td>
+      <td><span class="meter"><i style="width:88%"></i></span>8.8</td>
+      <td>$29,900</td>
+      <td class="muted">Best handling of the Emerus variants.</td>
+    </tr>
+    <tr data-cat="Super" data-search="splattered vitello pegassi super">
+      <td><span class="cheat-name">Splattered Vitello</span><span class="note">Pegassi</span></td>
+      <td>Super</td>
+      <td><span class="meter"><i style="width:84%"></i></span>8.4</td>
+      <td><span class="meter"><i style="width:86%"></i></span>8.6</td>
+      <td><span class="meter"><i style="width:82%"></i></span>8.2</td>
+      <td>$43,750</td>
+      <td class="muted">Standout Vitello with strong acceleration.</td>
+    </tr>
+    <tr data-cat="Super" data-search="progen emerus progen super">
+      <td><span class="cheat-name">Progen Emerus</span><span class="note">Progen</span></td>
+      <td>Super</td>
+      <td><span class="meter"><i style="width:83%"></i></span>8.3</td>
+      <td><span class="meter"><i style="width:83%"></i></span>8.3</td>
+      <td><span class="meter"><i style="width:84%"></i></span>8.4</td>
+      <td><span class="muted">&mdash;</span></td>
+      <td class="muted">Base model of the Emerus family.</td>
+    </tr>
+    <tr data-cat="Super" data-search="pegassi vitello pegassi super">
+      <td><span class="cheat-name">Pegassi Vitello</span><span class="note">Pegassi</span></td>
+      <td>Super</td>
+      <td><span class="meter"><i style="width:82%"></i></span>8.2</td>
+      <td><span class="meter"><i style="width:84%"></i></span>8.4</td>
+      <td><span class="meter"><i style="width:82%"></i></span>8.2</td>
+      <td>$43,750</td>
+      <td class="muted">Supercar with excellent grip.</td>
+    </tr>
+    <tr data-cat="Super" data-search="granforma zorrusso granforma super">
+      <td><span class="cheat-name">Granforma Zorrusso</span><span class="note">Granforma</span></td>
+      <td>Super</td>
+      <td><span class="meter"><i style="width:75%"></i></span>7.5</td>
+      <td><span class="meter"><i style="width:78%"></i></span>7.8</td>
+      <td><span class="meter"><i style="width:71%"></i></span>7.1</td>
+      <td>$87,400</td>
+      <td class="muted">Pricey but stylish.</td>
+    </tr>
+    <tr data-cat="Sports" data-search="class act comet pfister sports">
+      <td><span class="cheat-name">Class Act Comet</span><span class="note">Pfister</span></td>
+      <td>Sports</td>
+      <td><span class="meter"><i style="width:85%"></i></span>8.5</td>
+      <td><span class="meter"><i style="width:84%"></i></span>8.4</td>
+      <td><span class="meter"><i style="width:61%"></i></span>6.1</td>
+      <td>$34,250</td>
+      <td class="muted">Fastest Sports car in this list.</td>
+    </tr>
+    <tr data-cat="Sports" data-search="pfister comet s2 pfister sports">
+      <td><span class="cheat-name">Pfister Comet S2</span><span class="note">Pfister</span></td>
+      <td>Sports</td>
+      <td><span class="meter"><i style="width:77%"></i></span>7.7</td>
+      <td><span class="meter"><i style="width:80%"></i></span>8.0</td>
+      <td><span class="meter"><i style="width:76%"></i></span>7.6</td>
+      <td>$31,250</td>
+      <td class="muted">Great handling for a Sports car.</td>
+    </tr>
+    <tr data-cat="Sports" data-search="pfister neon pfister sports">
+      <td><span class="cheat-name">Pfister Neon</span><span class="note">Pfister</span></td>
+      <td>Sports</td>
+      <td><span class="meter"><i style="width:71%"></i></span>7.1</td>
+      <td><span class="meter"><i style="width:74%"></i></span>7.4</td>
+      <td><span class="meter"><i style="width:59%"></i></span>5.9</td>
+      <td>$24,250</td>
+      <td class="muted">Electric sports car.</td>
+    </tr>
+    <tr data-cat="Sports" data-search="invetero coquette d10 invetero sports">
+      <td><span class="cheat-name">Invetero Coquette D10</span><span class="note">Invetero</span></td>
+      <td>Sports</td>
+      <td><span class="meter"><i style="width:70%"></i></span>7.0</td>
+      <td><span class="meter"><i style="width:75%"></i></span>7.5</td>
+      <td><span class="meter"><i style="width:65%"></i></span>6.5</td>
+      <td>$28,150</td>
+      <td class="muted">Solid all-rounder.</td>
+    </tr>
+    <tr data-cat="Sports" data-search="grotti carbonizzare grotti sports">
+      <td><span class="cheat-name">Grotti Carbonizzare</span><span class="note">Grotti</span></td>
+      <td>Sports</td>
+      <td><span class="meter"><i style="width:63%"></i></span>6.3</td>
+      <td><span class="meter"><i style="width:71%"></i></span>7.1</td>
+      <td><span class="meter"><i style="width:60%"></i></span>6.0</td>
+      <td>$28,300</td>
+      <td class="muted">Convertible Sports car.</td>
+    </tr>
+    <tr data-cat="Sports" data-search="pfister comet '88 pfister sports">
+      <td><span class="cheat-name">Pfister Comet '88</span><span class="note">Pfister</span></td>
+      <td>Sports</td>
+      <td><span class="meter"><i style="width:61%"></i></span>6.1</td>
+      <td><span class="meter"><i style="width:64%"></i></span>6.4</td>
+      <td><span class="meter"><i style="width:65%"></i></span>6.5</td>
+      <td>$34,250</td>
+      <td class="muted">Retro Comet with strong handling.</td>
+    </tr>
+    <tr data-cat="Sports" data-search="bravado banshee bravado sports">
+      <td><span class="cheat-name">Bravado Banshee</span><span class="note">Bravado</span></td>
+      <td>Sports</td>
+      <td><span class="meter"><i style="width:60%"></i></span>6.0</td>
+      <td><span class="meter"><i style="width:63%"></i></span>6.3</td>
+      <td><span class="meter"><i style="width:58%"></i></span>5.8</td>
+      <td>$24,500</td>
+      <td class="muted">Classic Sports car.</td>
+    </tr>
+    <tr data-cat="Muscle" data-search="devil's rope gauntlet bravado muscle">
+      <td><span class="cheat-name">Devil's Rope Gauntlet</span><span class="note">Bravado</span></td>
+      <td>Muscle</td>
+      <td><span class="meter"><i style="width:83%"></i></span>8.3</td>
+      <td><span class="meter"><i style="width:83%"></i></span>8.3</td>
+      <td><span class="meter"><i style="width:64%"></i></span>6.4</td>
+      <td>$8,500</td>
+      <td class="muted">Best speed-per-dollar in Muscle.</td>
+    </tr>
+    <tr data-cat="Muscle" data-search="bravado gauntlet hellfire bravado muscle">
+      <td><span class="cheat-name">Bravado Gauntlet Hellfire</span><span class="note">Bravado</span></td>
+      <td>Muscle</td>
+      <td><span class="meter"><i style="width:78%"></i></span>7.8</td>
+      <td><span class="meter"><i style="width:78%"></i></span>7.8</td>
+      <td><span class="meter"><i style="width:57%"></i></span>5.7</td>
+      <td>$28,400</td>
+      <td class="muted">Powerful Muscle car.</td>
+    </tr>
+    <tr data-cat="Muscle" data-search="declasse vigero zx convertible declasse muscle">
+      <td><span class="cheat-name">Declasse Vigero ZX Convertible</span><span class="note">Declasse</span></td>
+      <td>Muscle</td>
+      <td><span class="meter"><i style="width:66%"></i></span>6.6</td>
+      <td><span class="meter"><i style="width:68%"></i></span>6.8</td>
+      <td><span class="meter"><i style="width:54%"></i></span>5.4</td>
+      <td>$28,750</td>
+      <td class="muted">Open-top Muscle car.</td>
+    </tr>
+    <tr data-cat="Muscle" data-search="vapid dominator gt vapid muscle">
+      <td><span class="cheat-name">Vapid Dominator GT</span><span class="note">Vapid</span></td>
+      <td>Muscle</td>
+      <td><span class="meter"><i style="width:63%"></i></span>6.3</td>
+      <td><span class="meter"><i style="width:68%"></i></span>6.8</td>
+      <td><span class="meter"><i style="width:57%"></i></span>5.7</td>
+      <td>$10,750</td>
+      <td class="muted">Cheap and quick.</td>
+    </tr>
+    <tr data-cat="Muscle" data-search="invetero coquette '64 invetero muscle">
+      <td><span class="cheat-name">Invetero Coquette '64</span><span class="note">Invetero</span></td>
+      <td>Muscle</td>
+      <td><span class="meter"><i style="width:59%"></i></span>5.9</td>
+      <td><span class="meter"><i style="width:57%"></i></span>5.7</td>
+      <td><span class="meter"><i style="width:33%"></i></span>3.3</td>
+      <td>$29,150</td>
+      <td class="muted">Classic Muscle car.</td>
+    </tr>
+    <tr data-cat="Coupes" data-search="benefactor schutzen benefactor coupes">
+      <td><span class="cheat-name">Benefactor Schutzen</span><span class="note">Benefactor</span></td>
+      <td>Coupes</td>
+      <td><span class="meter"><i style="width:67%"></i></span>6.7</td>
+      <td><span class="meter"><i style="width:71%"></i></span>7.1</td>
+      <td><span class="meter"><i style="width:59%"></i></span>5.9</td>
+      <td><span class="muted">&mdash;</span></td>
+      <td class="muted">Quick Coupe with advanced tracker.</td>
+    </tr>
+    <tr data-cat="Coupes" data-search="übermacht cypher übermacht coupes">
+      <td><span class="cheat-name">Übermacht Cypher</span><span class="note">Übermacht</span></td>
+      <td>Coupes</td>
+      <td><span class="meter"><i style="width:65%"></i></span>6.5</td>
+      <td><span class="meter"><i style="width:72%"></i></span>7.2</td>
+      <td><span class="meter"><i style="width:49%"></i></span>4.9</td>
+      <td>$23,000</td>
+      <td class="muted">Balanced German Coupe.</td>
+    </tr>
+    <tr data-cat="Coupes" data-search="ascot paragon ascot coupes">
+      <td><span class="cheat-name">Ascot Paragon</span><span class="note">Ascot</span></td>
+      <td>Coupes</td>
+      <td><span class="meter"><i style="width:62%"></i></span>6.2</td>
+      <td><span class="meter"><i style="width:72%"></i></span>7.2</td>
+      <td><span class="meter"><i style="width:58%"></i></span>5.8</td>
+      <td>$31,400</td>
+      <td class="muted">Luxury Coupe.</td>
+    </tr>
+    <tr data-cat="Coupes" data-search="annis elegy '90 annis coupes">
+      <td><span class="cheat-name">Annis Elegy '90</span><span class="note">Annis</span></td>
+      <td>Coupes</td>
+      <td><span class="meter"><i style="width:55%"></i></span>5.5</td>
+      <td><span class="meter"><i style="width:64%"></i></span>6.4</td>
+      <td><span class="meter"><i style="width:49%"></i></span>4.9</td>
+      <td>$14,250</td>
+      <td class="muted">JDM-style Coupe.</td>
+    </tr>
+    <tr data-cat="Sedans" data-search="ocelot jugular ocelot sedans">
+      <td><span class="cheat-name">Ocelot Jugular</span><span class="note">Ocelot</span></td>
+      <td>Sedans</td>
+      <td><span class="meter"><i style="width:65%"></i></span>6.5</td>
+      <td><span class="meter"><i style="width:73%"></i></span>7.3</td>
+      <td><span class="meter"><i style="width:58%"></i></span>5.8</td>
+      <td>$28,550</td>
+      <td class="muted">Sporty four-door.</td>
+    </tr>
+    <tr data-cat="Sports" data-search="benefactor schafter v12 benefactor sports">
+      <td><span class="cheat-name">Benefactor Schafter V12</span><span class="note">Benefactor</span></td>
+      <td>Sports</td>
+      <td><span class="meter"><i style="width:60%"></i></span>6.0</td>
+      <td><span class="meter"><i style="width:66%"></i></span>6.6</td>
+      <td><span class="meter"><i style="width:45%"></i></span>4.5</td>
+      <td>$10,650</td>
+      <td class="muted">Understated fast sedan.</td>
+    </tr>
+    <tr data-cat="Motorcycles" data-search="nagasaki sfb 1000 nagasaki motorcycles">
+      <td><span class="cheat-name">Nagasaki SFB 1000</span><span class="note">Nagasaki</span></td>
+      <td>Motorcycles</td>
+      <td><span class="meter"><i style="width:71%"></i></span>7.1</td>
+      <td><span class="meter"><i style="width:81%"></i></span>8.1</td>
+      <td><span class="meter"><i style="width:81%"></i></span>8.1</td>
+      <td><span class="muted">&mdash;</span></td>
+      <td class="muted">Fastest bike in this list.</td>
+    </tr>
+    <tr data-cat="Motorcycles" data-search="nagasaki carbon rs nagasaki motorcycles">
+      <td><span class="cheat-name">Nagasaki Carbon RS</span><span class="note">Nagasaki</span></td>
+      <td>Motorcycles</td>
+      <td><span class="meter"><i style="width:67%"></i></span>6.7</td>
+      <td><span class="meter"><i style="width:77%"></i></span>7.7</td>
+      <td><span class="meter"><i style="width:76%"></i></span>7.6</td>
+      <td>$8,750</td>
+      <td class="muted">Cheap, fast sport bike.</td>
+    </tr>
+    <tr data-cat="Motorcycles" data-search="principe lectro principe motorcycles">
+      <td><span class="cheat-name">Principe Lectro</span><span class="note">Principe</span></td>
+      <td>Motorcycles</td>
+      <td><span class="meter"><i style="width:64%"></i></span>6.4</td>
+      <td><span class="meter"><i style="width:74%"></i></span>7.4</td>
+      <td><span class="meter"><i style="width:75%"></i></span>7.5</td>
+      <td><span class="muted">&mdash;</span></td>
+      <td class="muted">Agile street bike.</td>
+    </tr>
+    <tr data-cat="Motorcycles" data-search="dinka double-t dinka motorcycles">
+      <td><span class="cheat-name">Dinka Double-T</span><span class="note">Dinka</span></td>
+      <td>Motorcycles</td>
+      <td><span class="meter"><i style="width:63%"></i></span>6.3</td>
+      <td><span class="meter"><i style="width:79%"></i></span>7.9</td>
+      <td><span class="meter"><i style="width:74%"></i></span>7.4</td>
+      <td>$6,250</td>
+      <td class="muted">Great budget bike.</td>
+    </tr>
+    <tr data-cat="SUVs" data-search="pegassi toros pegassi suvs">
+      <td><span class="cheat-name">Pegassi Toros</span><span class="note">Pegassi</span></td>
+      <td>SUVs</td>
+      <td><span class="meter"><i style="width:60%"></i></span>6.0</td>
+      <td><span class="meter"><i style="width:70%"></i></span>7.0</td>
+      <td><span class="meter"><i style="width:46%"></i></span>4.6</td>
+      <td>$29,900</td>
+      <td class="muted">Fast luxury SUV.</td>
+    </tr>
+    <tr data-cat="SUVs" data-search="charred toros pegassi suvs">
+      <td><span class="cheat-name">Charred Toros</span><span class="note">Pegassi</span></td>
+      <td>SUVs</td>
+      <td><span class="meter"><i style="width:68%"></i></span>6.8</td>
+      <td><span class="meter"><i style="width:79%"></i></span>7.9</td>
+      <td><span class="meter"><i style="width:41%"></i></span>4.1</td>
+      <td>$8,950</td>
+      <td class="muted">Very fast for an SUV.</td>
+    </tr>
+    <tr data-cat="SUVs" data-search="buckingham jubilee buckingham suvs">
+      <td><span class="cheat-name">Buckingham Jubilee</span><span class="note">Buckingham</span></td>
+      <td>SUVs</td>
+      <td><span class="meter"><i style="width:54%"></i></span>5.4</td>
+      <td><span class="meter"><i style="width:61%"></i></span>6.1</td>
+      <td><span class="meter"><i style="width:44%"></i></span>4.4</td>
+      <td>$34,900</td>
+      <td class="muted">High-end SUV.</td>
+    </tr>
+    <tr data-cat="SUVs" data-search="pfister astron pfister suvs">
+      <td><span class="cheat-name">Pfister Astron</span><span class="note">Pfister</span></td>
+      <td>SUVs</td>
+      <td><span class="meter"><i style="width:53%"></i></span>5.3</td>
+      <td><span class="meter"><i style="width:65%"></i></span>6.5</td>
+      <td><span class="meter"><i style="width:51%"></i></span>5.1</td>
+      <td>$15,500</td>
+      <td class="muted">Sporty SUV.</td>
+    </tr>
+    <tr data-cat="SUVs" data-search="gallivanter baller gallivanter suvs">
+      <td><span class="cheat-name">Gallivanter Baller</span><span class="note">Gallivanter</span></td>
+      <td>SUVs</td>
+      <td><span class="meter"><i style="width:51%"></i></span>5.1</td>
+      <td><span class="meter"><i style="width:62%"></i></span>6.2</td>
+      <td><span class="meter"><i style="width:44%"></i></span>4.4</td>
+      <td>$10,000</td>
+      <td class="muted">Affordable all-rounder SUV.</td>
+    </tr>
+    <tr data-cat="Pickups" data-search="karin contender karin pickups">
+      <td><span class="cheat-name">Karin Contender</span><span class="note">Karin</span></td>
+      <td>Pickups</td>
+      <td><span class="meter"><i style="width:45%"></i></span>4.5</td>
+      <td><span class="meter"><i style="width:55%"></i></span>5.5</td>
+      <td><span class="meter"><i style="width:34%"></i></span>3.4</td>
+      <td>$29,150</td>
+      <td class="muted">Strong off-road pickup.</td>
+    </tr>
+    <tr data-cat="Pickups" data-search="vapid caracara 4x4 vapid pickups">
+      <td><span class="cheat-name">Vapid Caracara 4x4</span><span class="note">Vapid</span></td>
+      <td>Pickups</td>
+      <td><span class="meter"><i style="width:42%"></i></span>4.2</td>
+      <td><span class="meter"><i style="width:51%"></i></span>5.1</td>
+      <td><span class="meter"><i style="width:33%"></i></span>3.3</td>
+      <td>$18,500</td>
+      <td class="muted">Cheaper off-road pickup.</td>
+    </tr>
+    <tr data-cat="Off-Road" data-search="bf injection '73 bf off-road">
+      <td><span class="cheat-name">BF Injection '73</span><span class="note">BF</span></td>
+      <td>Off-Road</td>
+      <td><span class="meter"><i style="width:50%"></i></span>5.0</td>
+      <td><span class="meter"><i style="width:60%"></i></span>6.0</td>
+      <td><span class="meter"><i style="width:39%"></i></span>3.9</td>
+      <td>$4,650</td>
+      <td class="muted">Classic dune buggy.</td>
+    </tr>
+    <tr data-cat="Off-Road" data-search="bf bandito '77 bf off-road">
+      <td><span class="cheat-name">BF Bandito '77</span><span class="note">BF</span></td>
+      <td>Off-Road</td>
+      <td><span class="meter"><i style="width:36%"></i></span>3.6</td>
+      <td><span class="meter"><i style="width:60%"></i></span>6.0</td>
+      <td><span class="meter"><i style="width:35%"></i></span>3.5</td>
+      <td>$4,750</td>
+      <td class="muted">Best off-road handling in this list.</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<section class="info">
+  <h2>About these stats</h2>
+  <ul>
+    <li>Speed, acceleration and handling are the in-game bars shown in the vehicle panel, scored out of 10.</li>
+    <li>Price is the registration fee in story mode where known; a dash means it is not purchasable or the fee is unknown.</li>
+    <li>This is a curated subset, not every vehicle in the game &mdash; picked to cover each class with useful standouts.</li>
+  </ul>
+</section>
+
+<script>
+(function () {
+  var q = document.getElementById('q');
+  var cat = document.getElementById('cat');
+  var count = document.getElementById('count');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('tbody tr'));
+  var params = new URLSearchParams(location.search);
+  if (params.get('q')) q.value = params.get('q');
+
+  function apply() {
+    var text = q.value.trim().toLowerCase();
+    var c = cat.value;
+    var shown = 0;
+    rows.forEach(function (row) {
+      var ok = (!text || row.dataset.search.indexOf(text) !== -1) && (!c || row.dataset.cat === c);
+      row.classList.toggle('hidden', !ok);
+      if (ok) shown++;
+    });
+    count.textContent = 'Showing ' + shown + ' of ' + rows.length + ' vehicles.';
+  }
+
+  q.addEventListener('input', apply);
+  cat.addEventListener('change', apply);
+  apply();
+})();
+</script>
+</main>
+<footer class="site-footer">
+  Unofficial fan reference for Grand Theft Auto VI. Not affiliated with Rockstar Games or Take-Two Interactive.
+  Cheat data adapted from the CC0 <a href="https://github.com/teekamsuthar/awesome-gta-6" rel="nofollow noopener">awesome-gta-6</a> dataset.
+</footer>
+<div class="ad ad-320"><script>
+  atOptions = {
+    'key' : '6ee8592dad1c80de3464b38f9ce359a9',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/6ee8592dad1c80de3464b38f9ce359a9"></script></div>
+</body>
+</html>

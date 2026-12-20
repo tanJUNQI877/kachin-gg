@@ -1,0 +1,70 @@
+<h1>GTA 6 Quick Reference</h1>
+<p class="lede">Searchable cheat codes and vehicle stats for Grand Theft Auto VI. Find the D-pad sequence, unlock requirement or a car's speed in seconds &mdash; no guide articles.</p>
+
+<div class="search-big">
+  <input id="q" type="search" placeholder="Search cheats and vehicles&hellip;" autocomplete="off" aria-label="Search cheats and vehicles">
+</div>
+<div id="results" aria-live="polite"></div>
+
+<div class="card-grid">
+  <a class="card" href="/cheats/">
+    <h2>Cheat Codes &rarr;</h2>
+    <p>{{CHEAT_COUNT}} cheats, including {{VERIFIED_COUNT}} with verified D-pad inputs, plus unlock requirements.</p>
+  </a>
+  <a class="card" href="/vehicles/">
+    <h2>Vehicles &rarr;</h2>
+    <p>{{VEHICLE_COUNT}} curated cars, bikes and SUVs with in-game speed, handling and price.</p>
+  </a>
+</div>
+
+<section class="info">
+  <h2>How cheat codes work in GTA 6</h2>
+  <ul>
+    <li>Finish the main story first, then complete each cheat's unlock challenge (Progress menu &gt; Cheats).</li>
+    <li><strong>PS5:</strong> D-pad Up to open the phone, hold L1 + R1, then enter the D-pad sequence.</li>
+    <li><strong>Xbox:</strong> D-pad Up to open the phone, hold LB + RB, then enter the D-pad sequence.</li>
+    <li>Cheats disable trophies/achievements and saving while active. Make a manual save first.</li>
+  </ul>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js" defer></script>
+<script>
+(function () {
+  var input = document.getElementById('q');
+  var results = document.getElementById('results');
+  var index = [];
+  var fuse = null;
+
+  fetch('/search-index.json')
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      data.cheats.forEach(function (name) {
+        index.push({ title: name, kind: 'cheat', url: '/cheats/?q=' + encodeURIComponent(name) });
+      });
+      data.vehicles.forEach(function (name) {
+        index.push({ title: name, kind: 'vehicle', url: '/vehicles/?q=' + encodeURIComponent(name) });
+      });
+      if (window.Fuse) {
+        fuse = new Fuse(index, { keys: ['title'], threshold: 0.35, ignoreLocation: true });
+      }
+    })
+    .catch(function () { /* search stays disabled if the index cannot load */ });
+
+  input.addEventListener('input', function () {
+    var q = input.value.trim();
+    results.innerHTML = '';
+    if (!q || !fuse) return;
+    fuse.search(q, { limit: 12 }).forEach(function (hit) {
+      var item = hit.item;
+      var a = document.createElement('a');
+      a.href = item.url;
+      a.textContent = item.title;
+      var span = document.createElement('span');
+      span.className = 'kind';
+      span.textContent = item.kind;
+      a.appendChild(span);
+      results.appendChild(a);
+    });
+  });
+})();
+</script>

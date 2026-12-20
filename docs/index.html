@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA 6 Quick Reference - Cheat Codes &amp; Vehicle Stats</title>
+<meta name="description" content="Searchable GTA 6 cheat codes with D-pad inputs and unlock requirements, plus a curated vehicle list with speed, handling and prices.">
+<link rel="canonical" href="https://kachin-gg.tech/">
+<meta property="og:title" content="GTA 6 Quick Reference - Cheat Codes &amp; Vehicle Stats">
+<meta property="og:description" content="Searchable GTA 6 cheat codes with D-pad inputs and unlock requirements, plus a curated vehicle list with speed, handling and prices.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kachin-gg.tech/">
+<meta name="theme-color" content="#0d1117">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230d1117'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23f5a524' font-family='Arial' font-weight='bold'%3EK%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #0d1117;
+  --panel: #161b22;
+  --border: #2b3440;
+  --text: #e6edf3;
+  --muted: #9aa7b4;
+  --accent: #f5a524;
+  --accent-2: #58a6ff;
+  --ok: #3fb950;
+  --warn: #d29922;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  padding-bottom: 64px;
+}
+a { color: var(--accent-2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.site-header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+  max-width: 1100px; margin: 0 auto; padding: 18px 20px;
+}
+.brand { font-weight: 800; font-size: 20px; color: var(--text); letter-spacing: .3px; }
+.brand span { color: var(--accent); }
+.site-header nav { display: flex; gap: 18px; }
+.site-header nav a { color: var(--muted); font-weight: 600; }
+.site-header nav a:hover { color: var(--text); text-decoration: none; }
+main { max-width: 1100px; margin: 0 auto; padding: 8px 20px 40px; }
+h1 { font-size: clamp(26px, 5vw, 38px); line-height: 1.15; margin: 18px 0 8px; }
+h2 { font-size: 20px; margin: 0 0 6px; }
+.lede { color: var(--muted); max-width: 760px; margin: 0 0 22px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 10px; }
+input[type="search"], select {
+  background: var(--panel); color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px 12px; font-size: 15px; min-width: 0;
+}
+input[type="search"] { flex: 1 1 260px; }
+select { flex: 0 1 auto; }
+input:focus, select:focus { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+.hint { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background: var(--panel); color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .5px; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #121820; }
+.cheat-name { font-weight: 700; }
+.arrows { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 17px; letter-spacing: 2px; white-space: nowrap; color: var(--accent); }
+.muted { color: var(--muted); }
+.note { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; }
+.badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+.badge.ok { color: var(--ok); border-color: var(--ok); }
+.badge.warn { color: var(--warn); border-color: var(--warn); }
+.badge.muted { color: var(--muted); border-color: var(--border); }
+.meter { display: inline-block; width: 54px; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; vertical-align: middle; margin-right: 6px; }
+.meter i { display: block; height: 100%; background: var(--accent); }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 26px 0; }
+.card { display: block; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 20px; color: var(--text); }
+.card:hover { border-color: var(--accent); text-decoration: none; }
+.card p { color: var(--muted); margin: 0; }
+.search-big { display: flex; gap: 10px; margin: 0 0 8px; }
+.search-big input { font-size: 17px; padding: 14px 16px; }
+#results { margin: 0 0 10px; }
+#results a { display: block; padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; background: var(--panel); color: var(--text); }
+#results a:hover { border-color: var(--accent); text-decoration: none; }
+#results .kind { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .5px; margin-left: 8px; }
+.info { margin: 26px 0 0; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+.info h2 { font-size: 17px; }
+.info p, .info li { color: var(--muted); font-size: 15px; }
+.info code { color: var(--text); }
+.site-footer { max-width: 1100px; margin: 0 auto; padding: 20px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); }
+.ad { display: flex; justify-content: center; align-items: center; margin: 0 auto; }
+.ad-728 { display: none; }
+.ad-320 { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: var(--bg); min-height: 0; }
+@media (min-width: 768px) {
+  .ad-728 { display: flex; padding: 10px 0 4px; }
+  .ad-320 { display: none; }
+  body { padding-bottom: 0; }
+}
+@media (max-width: 560px) {
+  th, td { padding: 10px 10px; }
+  .arrows { font-size: 15px; letter-spacing: 1px; }
+}
+.hidden { display: none !important; }
+</style>
+<script data-cfasync="false" src="https://abscloud.org/1/4161f6b91fedad86ff99ad5445e7fa6d"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="/">Leonida <span>QuickRef</span></a>
+  <nav>
+    <a href="/cheats/">Cheat Codes</a>
+    <a href="/vehicles/">Vehicles</a>
+  </nav>
+</header>
+<div class="ad ad-728"><script>
+  atOptions = {
+    'key' : '357105d7ec37ce9ac18bd063e77fe877',
+    'format' : 'iframe',
+    'height' : 90,
+    'width' : 728,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/357105d7ec37ce9ac18bd063e77fe877"></script></div>
+<main>
+<h1>GTA 6 Quick Reference</h1>
+<p class="lede">Searchable cheat codes and vehicle stats for Grand Theft Auto VI. Find the D-pad sequence, unlock requirement or a car's speed in seconds &mdash; no guide articles.</p>
+
+<div class="search-big">
+  <input id="q" type="search" placeholder="Search cheats and vehicles&hellip;" autocomplete="off" aria-label="Search cheats and vehicles">
+</div>
+<div id="results" aria-live="polite"></div>
+
+<div class="card-grid">
+  <a class="card" href="/cheats/">
+    <h2>Cheat Codes &rarr;</h2>
+    <p>61 cheats, including 17 with verified D-pad inputs, plus unlock requirements.</p>
+  </a>
+  <a class="card" href="/vehicles/">
+    <h2>Vehicles &rarr;</h2>
+    <p>44 curated cars, bikes and SUVs with in-game speed, handling and price.</p>
+  </a>
+</div>
+
+<section class="info">
+  <h2>How cheat codes work in GTA 6</h2>
+  <ul>
+    <li>Finish the main story first, then complete each cheat's unlock challenge (Progress menu &gt; Cheats).</li>
+    <li><strong>PS5:</strong> D-pad Up to open the phone, hold L1 + R1, then enter the D-pad sequence.</li>
+    <li><strong>Xbox:</strong> D-pad Up to open the phone, hold LB + RB, then enter the D-pad sequence.</li>
+    <li>Cheats disable trophies/achievements and saving while active. Make a manual save first.</li>
+  </ul>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js" defer></script>
+<script>
+(function () {
+  var input = document.getElementById('q');
+  var results = document.getElementById('results');
+  var index = [];
+  var fuse = null;
+
+  fetch('/search-index.json')
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      data.cheats.forEach(function (name) {
+        index.push({ title: name, kind: 'cheat', url: '/cheats/?q=' + encodeURIComponent(name) });
+      });
+      data.vehicles.forEach(function (name) {
+        index.push({ title: name, kind: 'vehicle', url: '/vehicles/?q=' + encodeURIComponent(name) });
+      });
+      if (window.Fuse) {
+        fuse = new Fuse(index, { keys: ['title'], threshold: 0.35, ignoreLocation: true });
+      }
+    })
+    .catch(function () { /* search stays disabled if the index cannot load */ });
+
+  input.addEventListener('input', function () {
+    var q = input.value.trim();
+    results.innerHTML = '';
+    if (!q || !fuse) return;
+    fuse.search(q, { limit: 12 }).forEach(function (hit) {
+      var item = hit.item;
+      var a = document.createElement('a');
+      a.href = item.url;
+      a.textContent = item.title;
+      var span = document.createElement('span');
+      span.className = 'kind';
+      span.textContent = item.kind;
+      a.appendChild(span);
+      results.appendChild(a);
+    });
+  });
+})();
+</script>
+</main>
+<footer class="site-footer">
+  Unofficial fan reference for Grand Theft Auto VI. Not affiliated with Rockstar Games or Take-Two Interactive.
+  Cheat data adapted from the CC0 <a href="https://github.com/teekamsuthar/awesome-gta-6" rel="nofollow noopener">awesome-gta-6</a> dataset.
+</footer>
+<div class="ad ad-320"><script>
+  atOptions = {
+    'key' : '6ee8592dad1c80de3464b38f9ce359a9',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/6ee8592dad1c80de3464b38f9ce359a9"></script></div>
+</body>
+</html>

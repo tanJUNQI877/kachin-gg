@@ -1,0 +1,70 @@
+<h1>GTA 6 Cheat Codes</h1>
+<p class="lede">Every known cheat in GTA 6 (Grand Theft Auto VI): D-pad inputs for PS5 and Xbox, unlock requirements and how reliable each code is. Search or filter below.</p>
+
+<div class="controls">
+  <input id="q" type="search" placeholder="Search cheats, e.g. ammo, vehicle, weather&hellip;" autocomplete="off" aria-label="Search cheat codes">
+  <select id="cat" aria-label="Filter by category">
+    <option value="">All categories</option>
+    {{CATEGORY_OPTIONS}}
+  </select>
+  <select id="status" aria-label="Filter by status">
+    <option value="">Any status</option>
+    <option value="verified">Verified</option>
+    <option value="single-source">Single source</option>
+    <option value="unknown">Input unknown</option>
+  </select>
+</div>
+<p class="hint" id="count">Showing {{CHEAT_COUNT}} cheats.</p>
+
+<div class="table-wrap">
+<table class="cheat-table">
+  <thead>
+    <tr><th>Cheat</th><th>Input (PS5 / Xbox)</th><th>Unlock requirement</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+{{CHEAT_ROWS}}
+  </tbody>
+</table>
+</div>
+
+<section class="info">
+  <h2>Reading this table</h2>
+  <ul>
+    <li><strong>Verified</strong>: the same D-pad input appears in two or more independent guides.</li>
+    <li><strong>Single source</strong>: only one guide publishes it &mdash; try it with a manual save first.</li>
+    <li><strong>Input unknown</strong>: the cheat exists and its unlock requirement is known, but no published input yet.</li>
+    <li>Enter codes on PS5 with <code>L1 + R1</code> held, or on Xbox with <code>LB + RB</code> held, after opening the phone with D-pad Up.</li>
+  </ul>
+</section>
+
+<script>
+(function () {
+  var q = document.getElementById('q');
+  var cat = document.getElementById('cat');
+  var status = document.getElementById('status');
+  var count = document.getElementById('count');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('tbody tr'));
+  var params = new URLSearchParams(location.search);
+  if (params.get('q')) q.value = params.get('q');
+
+  function apply() {
+    var text = q.value.trim().toLowerCase();
+    var c = cat.value;
+    var s = status.value;
+    var shown = 0;
+    rows.forEach(function (row) {
+      var ok = (!text || row.dataset.search.indexOf(text) !== -1) &&
+               (!c || row.dataset.cat === c) &&
+               (!s || row.dataset.status === s);
+      row.classList.toggle('hidden', !ok);
+      if (ok) shown++;
+    });
+    count.textContent = 'Showing ' + shown + ' of ' + rows.length + ' cheats.';
+  }
+
+  q.addEventListener('input', apply);
+  cat.addEventListener('change', apply);
+  status.addEventListener('change', apply);
+  apply();
+})();
+</script>

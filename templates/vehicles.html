@@ -1,0 +1,58 @@
+<h1>GTA 6 Vehicles</h1>
+<p class="lede">A curated GTA 6 vehicle list: the fastest supers, best-value muscle cars, quick bikes and capable SUVs, with the game's own stat bars (out of 10) and registration prices where known. Filter by class or search by name.</p>
+
+<div class="controls">
+  <input id="q" type="search" placeholder="Search vehicles or makers, e.g. Comet, Pegassi&hellip;" autocomplete="off" aria-label="Search vehicles">
+  <select id="cat" aria-label="Filter by class">
+    <option value="">All classes</option>
+    {{VEHICLE_CATEGORY_OPTIONS}}
+  </select>
+</div>
+<p class="hint" id="count">Showing {{VEHICLE_COUNT}} vehicles.</p>
+
+<div class="table-wrap">
+<table class="vehicle-table">
+  <thead>
+    <tr><th>Vehicle</th><th>Class</th><th>Speed</th><th>Accel.</th><th>Handling</th><th>Price</th><th>Note</th></tr>
+  </thead>
+  <tbody>
+{{VEHICLE_ROWS}}
+  </tbody>
+</table>
+</div>
+
+<section class="info">
+  <h2>About these stats</h2>
+  <ul>
+    <li>Speed, acceleration and handling are the in-game bars shown in the vehicle panel, scored out of 10.</li>
+    <li>Price is the registration fee in story mode where known; a dash means it is not purchasable or the fee is unknown.</li>
+    <li>This is a curated subset, not every vehicle in the game &mdash; picked to cover each class with useful standouts.</li>
+  </ul>
+</section>
+
+<script>
+(function () {
+  var q = document.getElementById('q');
+  var cat = document.getElementById('cat');
+  var count = document.getElementById('count');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('tbody tr'));
+  var params = new URLSearchParams(location.search);
+  if (params.get('q')) q.value = params.get('q');
+
+  function apply() {
+    var text = q.value.trim().toLowerCase();
+    var c = cat.value;
+    var shown = 0;
+    rows.forEach(function (row) {
+      var ok = (!text || row.dataset.search.indexOf(text) !== -1) && (!c || row.dataset.cat === c);
+      row.classList.toggle('hidden', !ok);
+      if (ok) shown++;
+    });
+    count.textContent = 'Showing ' + shown + ' of ' + rows.length + ' vehicles.';
+  }
+
+  q.addEventListener('input', apply);
+  cat.addEventListener('change', apply);
+  apply();
+})();
+</script>
